@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صلي على نبيك</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-main: #0a0f1d;
+            --bg-card: #141b2f;
+            --primary: #10b981;
+            --accent: #3b82f6;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-main); color: var(--text); font-family: 'Cairo', sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .app-container { background-color: var(--bg-card); width: 100%; max-width: 480px; padding: 35px 25px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.02); }
+        .hidden { display: none !important; }
+        .app-header { text-align: center; margin-bottom: 25px; }
+        .glow-icon { width: 65px; height: 65px; background: rgba(16,185,129,0.1); color: var(--primary); font-size: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px auto; box-shadow: 0 0 20px rgba(16,185,129,0.2); }
+        h2 { font-size: 22px; font-weight: 900; }
+        .subtitle { color: var(--primary); font-size: 14px; font-weight: bold; margin-top: 5px; }
+        .advice-card { background: rgba(0,0,0,0.2); padding: 20px; border-radius: 12px; margin-bottom: 25px; text-align: justify; line-height: 1.8; border-right: 4px solid var(--primary); }
+        .advice-text { color: var(--text-muted); font-size: 15px; }
+        .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-family: 'Cairo'; font-weight: bold; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; }
+        .btn-primary { background-color: var(--primary); color: #000; }
+        .section-block { background: rgba(0,0,0,0.15); border: 1px solid rgba(255,255,255,0.03); padding: 20px; border-radius: 14px; margin-bottom: 20px; }
+        .block-title { font-size: 16px; font-weight: 900; color: var(--primary); margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 8px; }
+        label { display: block; margin-bottom: 8px; font-size: 13px; color: var(--text-muted); text-align: right; }
+        select { width: 100%; background: var(--bg-main); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 10px; border-radius: 6px; font-family: 'Cairo'; margin-bottom: 15px; outline: none; }
+        .button-group { display: flex; gap: 10px; }
+        .btn-start { background: var(--primary); color: #000; }
+        .btn-stop { background: #ef4444; color: #fff; }
+        .btn.disabled, .btn:disabled { background: #273549 !important; color: var(--text-muted) !important; cursor: not-allowed; }
+        .timer-status { background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; margin-top: 15px; text-align: center; }
+        .timer-display { font-size: 32px; font-weight: 900; color: #fff; }
+        .timer-note { font-size: 12px; color: var(--text-muted); margin-top: 5px; }
+        .tasbeeh-box { text-align: center; }
+        .counter-display { font-size: 52px; font-weight: 900; color: var(--primary); margin-bottom: 15px; }
+        .tasbeeh-buttons { display: flex; gap: 10px; }
+        .btn-count { background: var(--accent); color: #fff; flex: 4; }
+        .btn-reset { background: #334155; color: #fff; flex: 1; }
+        .azkar-box { background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; }
+        .zkr-item { border-bottom: 1px solid rgba(255,255,255,0.04); padding-bottom: 12px; margin-bottom: 12px; text-align: justify; }
+        .zkr-text { font-size: 14px; line-height: 1.7; color: #fff; }
+        .zkr-count { font-size: 12px; color: var(--primary); font-weight: bold; margin-top: 5px; display: block; }
+        .btn-toggle { background: transparent; border: 1px solid var(--accent); color: var(--accent); margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <div id="step-welcome" class="app-container">
+        <div class="app-header">
+            <div class="glow-icon"><i class="fa-solid fa-heart"></i></div>
+            <h2>مرحباً بك في تطبيق صلي على نبيك</h2>
+            <p class="subtitle">أنار الله قلبك بالصلاة عليه</p>
+        </div>
+        <div class="advice-card">
+            <p><strong>نصيحة اليوم:</strong></p>
+            <p class="advice-text">إن الصلاة على النبي ﷺ هي مفتاح تفريج الهموم، وقضاء الحوائج، وغفران الذنوب. فاجعلها وردك الدائم اليومي لتبدأ يومك ببركة تلازمك.</p>
+        </div>
+        <button id="btn-complete-advice" class="btn btn-primary">اكتملت قراءة النصيحة</button>
+    </div>
+
+    <div id="step-main" class="app-container hidden">
+        <section class="section-block">
+            <div class="block-title"><i class="fa-solid fa-bell"></i> مذكر الصلاة على النبي</div>
+            <div class="control-box">
+                <label for="time-input">اختر المدة الزمنية للتذكير:</label>
+                <select id="time-input">
+                    <option value="5">5 دقائق</option>
+                    <option value="10" selected>10 دقائق</option>
+                    <option value="30">30 دقيقة</option>
+                </select>
+                <div class="button-group">
+                    <button id="start-btn" class="btn btn-start"><i class="fa-solid fa-play"></i> تشغيل التذكير</button>
+                    <button id="stop-btn" class="btn btn-stop disabled" disabled><i class="fa-solid fa-stop"></i> إيقاف</button>
+                </div>
+                <div id="timer-status" class="timer-status hidden">
+                    <div class="timer-display" id="timer-display">00:10:00</div>
+                    <p class="timer-note">التطبيق محدث ليعمل على الأجهزة الذكية الآن.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="block-title"><i class="fa-solid fa-circle-notch"></i> السبحة الرقمية الإلكترونية</div>
+            <div class="tasbeeh-box">
+                <div class="counter-display" id="counter-display">0</div>
+                <div class="tasbeeh-buttons">
+                    <button id="btn-count" class="btn btn-count">اضغط للتسبيح</button>
+                    <button id="btn-reset" class="btn btn-reset"><i class="fa-solid fa-arrow-rotate-left"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="block-title" id="azkar-title"><i class="fa-solid fa-book-open"></i> أذكار الصباح الحقيقية</div>
+            <div class="azkar-box">
+                <div id="azkar-content"></div>
+                <button id="btn-toggle-azkar" class="btn btn-toggle">اضغط لتظهر أذكار المساء</button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const morningAzkar = [
+            { text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ.", count: "الترديد: مرة واحدة" },
+            { text: "اللَّهُمَّ أَنْتَ رَبِّي لاَ إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ.", count: "الترديد: مرة واحدة (سيد الاستغفار)" },
+            { text: "بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.", count: "الترديد: 3 مرات" }
+        ];
+
+        const eveningAzkar = [
+            { text: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ.", count: "الترديد: مرة واحدة" },
+            { text: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.", count: "الترديد: 3 مرات" },
+            { text: "حَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.", count: "الترديد: 7 مرات" }
+        ];
+
+        const stepWelcome = document.getElementById("step-welcome");
+        const stepMain = document.getElementById("step-main");
+        const btnCompleteAdvice = document.getElementById("btn-complete-advice");
+
+        btnCompleteAdvice.addEventListener("click", () => {
+            stepWelcome.classList.add("hidden");
+            stepMain.classList.remove("hidden");
+            renderAzkar("morning");
+        });
+
+        const counterDisplay = document.getElementById("counter-display");
+        const btnCount = document.getElementById("btn-count");
+        const btnReset = document.getElementById("btn-reset");
+        let count = 0;
+
+        btnCount.addEventListener("click", () => {
+            count++;
+            counterDisplay.innerText = count;
+        });
+        btnReset.addEventListener("click", () => {
+            count = 0;
+            counterDisplay.innerText = count;
+        });
+
+        // إدارة العداد المتوافق مع الأجهزة المحمولة والتطبيقات
+        const timeInput = document.getElementById("time-input");
+        const startBtn = document.getElementById("start-btn");
+        const stopBtn = document.getElementById("stop-btn");
+        const timerStatus = document.getElementById("timer-status");
+        const timerDisplay = document.getElementById("timer-display");
+
+        let timerInterval = null;
+        let endTime = 0; // وقت الانتهاء المستقبلي المستند لزمن الجهاز الحقيقي
+        let totalSecondsAllocated = 0;
+
+        function speakReminder() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const speech = new SpeechSynthesisUtterance("صلي على محمد");
+                speech.lang = "ar-SA";
+                speech.rate = 0.9;
+                window.speechSynthesis.speak(speech);
+            }
+        }
+
+        function updateTimer() {
+            const now = Date.now(); // جلب الوقت الحالي الفعلي للجهاز بالملي ثانية
+            let remainingMs = endTime - now;
+
+            if (remainingMs <= 0) {
+                speakReminder();
+                // إعادة تعيين وقت الانتهاء الجديد تلقائياً للتكرار الدوري المستمر
+                endTime = Date.now() + (totalSecondsAllocated * 1000);
+                remainingMs = endTime - Date.now();
+            }
+
+            const totalSecondsLeft = Math.ceil(remainingMs / 1000);
+            const hrs = Math.floor(totalSecondsLeft / 3600);
+            const mins = Math.floor((totalSecondsLeft % 3600) / 60);
+            const secs = totalSecondsLeft % 60;
+            
+            timerDisplay.innerText = `${String(hrs).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+        }
+
+        startBtn.addEventListener("click", () => {
+            const chosenMinutes = parseInt(timeInput.value);
+            totalSecondsAllocated = chosenMinutes * 60;
+            
+            // تحديد زمن النهاية الحقيقي بناءً على ساعة الجهاز
+            endTime = Date.now() + (totalSecondsAllocated * 1000);
+            
+            startBtn.disabled = true; startBtn.classList.add("disabled");
+            stopBtn.disabled = false; stopBtn.classList.remove("disabled");
+            timerStatus.classList.remove("hidden");
+
+            // تشغيل أولي صامت لتهيئة محرك الصوت على الجهاز
+            const initialCheck = new SpeechSynthesisUtterance("");
+            window.speechSynthesis.speak(initialCheck);
+
+            updateTimer();
+            // استخدام تكرار سريع جداً لتحديث واجهة التطبيق فوراً بناء على ساعة الجهاز
+            timerInterval = setInterval(updateTimer, 500);
+        });
+
+        stopBtn.addEventListener("click", () => {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            startBtn.disabled = false; startBtn.classList.remove("disabled");
+            stopBtn.disabled = true; stopBtn.classList.add("disabled");
+            timerStatus.classList.add("hidden");
+            window.speechSynthesis.cancel();
+        });
+
+        const azkarTitle = document.getElementById("azkar-title");
+        const azkarContent = document.getElementById("azkar-content");
+        const btnToggleAzkar = document.getElementById("btn-toggle-azkar");
+        let currentView = "morning";
+
+        function renderAzkar(type) {
+            azkarContent.innerHTML = "";
+            const data = type === "morning" ? morningAzkar : eveningAzkar;
+            data.forEach(item => {
+                const div = document.createElement("div");
+                div.className = "zkr-item";
+                div.innerHTML = `<p class="zkr-text">${item.text}</p><span class="zkr-count">${item.count}</span>`;
+                azkarContent.appendChild(div);
+            });
+        }
+
+        btnToggleAzkar.addEventListener("click", () => {
+            if (currentView === "morning") {
+                currentView = "evening";
+                azkarTitle.innerHTML = `<i class="fa-solid fa-moon"></i> أذكار المساء الحقيقية`;
+                btnToggleAzkar.innerText = "اضغط لتظهر أذكار الصباح";
+                renderAzkar("evening");
+            } else {
+                currentView = "morning";
+                azkarTitle.innerHTML = `<i class="fa-solid fa-book-open"></i> أذكار الصباح الحقيقية`;
+                btnToggleAzkar.innerText = "اضغط لتظهر أذكار المساء";
+                renderAzkar("morning");
+            }
+        });
+    </script>
+</body>
+</html>
